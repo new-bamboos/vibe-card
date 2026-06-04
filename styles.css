@@ -1,0 +1,449 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep: #0f1419;
+  --bg-mid: #1a2332;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text: #f0f4f8;
+  --text-muted: #94a3b8;
+  --accent: #d4a574;
+  --accent-soft: #e8c9a0;
+  --slogan: #fde68a;
+  --book-cover: #8b5e3c;
+  --book-page: #faf6ee;
+  --naver: #03c75a;
+  --skin: #fdd9b5;
+  --hair: #2d1f14;
+  --blush: rgba(255, 120, 120, 0.35);
+  --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+  --radius: 24px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  font-family: "Noto Sans KR", sans-serif;
+  background: var(--bg-deep);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* 배경 오브 */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  animation: float 12s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 320px;
+  height: 320px;
+  background: #b45309;
+  top: -80px;
+  left: -60px;
+}
+
+.orb-2 {
+  width: 280px;
+  height: 280px;
+  background: #78350f;
+  bottom: -60px;
+  right: -40px;
+  animation-delay: -4s;
+}
+
+.orb-3 {
+  width: 200px;
+  height: 200px;
+  background: #ca8a04;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -8s;
+  opacity: 0.25;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -15px) scale(1.05); }
+}
+
+/* 명함 카드 */
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 380px);
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem 1.75rem 1.75rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 32px 64px -16px rgba(212, 165, 116, 0.25), var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin-bottom: 0.75rem;
+}
+
+.avatar-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, var(--accent), #a16207) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-slow 8s linear infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* 캐릭터 SVG 스타일 */
+.skin { fill: var(--skin); }
+.hair { fill: var(--hair); }
+.hair-side {
+  fill: none;
+  stroke: var(--hair);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.eye-white { fill: #fff; }
+.pupil { fill: #1e293b; }
+.highlight { fill: #fff; }
+.brow {
+  fill: none;
+  stroke: var(--hair);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.blush { fill: var(--blush); }
+.nose {
+  fill: none;
+  stroke: rgba(180, 120, 90, 0.5);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.mouth {
+  fill: none;
+  stroke: #c45c5c;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.neck { fill: var(--skin); }
+.cardigan { fill: #5c4a3a; }
+.cardigan-v {
+  fill: none;
+  stroke: #7d6b58;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.book-cover { fill: var(--book-cover); }
+.book-page { fill: var(--book-page); }
+.book-spine { fill: #6b4423; }
+.book-line {
+  stroke: #c4b5a0;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.glass-frame {
+  fill: none;
+  stroke: #475569;
+  stroke-width: 2.5;
+}
+.glass-bridge,
+.glass-arm {
+  stroke: #475569;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.glass-shine {
+  fill: rgba(255, 255, 255, 0.25);
+}
+
+.eyes {
+  transform-origin: 72px 54px;
+  animation: blink 5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 48%, 52%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.08); }
+}
+
+.badge {
+  font-family: "Outfit", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  opacity: 0.85;
+}
+
+.card-body {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.name {
+  font-family: "Outfit", "Noto Sans KR", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+  background: linear-gradient(135deg, #fff 0%, var(--accent-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slogan {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--slogan);
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.intro {
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+  max-width: 32ch;
+  background: rgba(212, 165, 116, 0.1);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  text-align: left;
+}
+
+.intro p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.intro p::before {
+  content: "\201C";
+  color: var(--accent);
+  font-style: normal;
+  margin-right: 0.15em;
+}
+
+.intro p::after {
+  content: "\201D";
+  color: var(--accent);
+  font-style: normal;
+  margin-left: 0.1em;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.contact-item:hover {
+  background: rgba(212, 165, 116, 0.12);
+  border-color: rgba(212, 165, 116, 0.4);
+  transform: translateX(4px);
+}
+
+.contact-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(212, 165, 116, 0.2);
+  color: var(--accent);
+}
+
+.contact-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-text {
+  word-break: break-all;
+}
+
+.btn-blog {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: var(--naver);
+  border-radius: 14px;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn-blog:hover {
+  transform: scale(1.02);
+  background: #02b350;
+  box-shadow: 0 8px 24px rgba(3, 199, 90, 0.35);
+}
+
+.btn-blog:active {
+  transform: scale(0.98);
+}
+
+.blog-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-family: "Outfit", sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: #fff;
+  color: var(--naver);
+  border-radius: 4px;
+}
+
+.card-footer {
+  text-align: center;
+  position: relative;
+}
+
+.btn {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--bg-deep);
+  background: linear-gradient(135deg, var(--accent) 0%, #a16207 100%);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(212, 165, 116, 0.4);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5rem);
+  transform: translateX(-50%) translateY(8px);
+  font-size: 0.8rem;
+  color: var(--accent-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 카드 등장 애니메이션 */
+.card {
+  opacity: 0;
+  animation: card-in 0.7s ease forwards;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .avatar-ring, .eyes, .card {
+    animation: none;
+  }
+  .card { opacity: 1; }
+}

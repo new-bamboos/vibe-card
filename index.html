@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김진영 · 웹 명함</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <main class="card" id="card">
+    <header class="card-header">
+      <div class="avatar-wrap" id="avatar">
+        <svg class="avatar-svg" viewBox="0 0 140 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="책을 든 지적인 캐릭터 프로필">
+          <!-- 책 (앞에 펼쳐 든 모습) -->
+          <g class="book">
+            <path class="book-cover" d="M18 88 L18 118 Q18 122 24 122 L66 122 Q72 122 72 118 L72 88 Z" />
+            <path class="book-page" d="M24 92 L66 92 L66 118 L24 118 Z" />
+            <line class="book-line" x1="32" y1="100" x2="58" y2="100" />
+            <line class="book-line" x1="32" y1="108" x2="54" y2="108" />
+            <path class="book-spine" d="M14 88 L18 88 L18 122 L14 120 Z" />
+          </g>
+          <!-- 머리 -->
+          <ellipse cx="72" cy="52" rx="34" ry="36" class="skin" />
+          <!-- 머리카락 (단정한 스타일) -->
+          <path class="hair" d="M40 48 Q42 20 72 16 Q102 20 104 48 Q100 30 72 26 Q44 30 40 48 Z" />
+          <path class="hair-bang" d="M44 42 Q72 36 100 42 Q72 48 44 42 Z" />
+          <!-- 귀 -->
+          <ellipse class="skin ear" cx="40" cy="56" rx="5" ry="7" />
+          <ellipse class="skin ear" cx="104" cy="56" rx="5" ry="7" />
+          <!-- 목·가디건 -->
+          <path class="neck" d="M58 84 Q72 90 86 84 L90 120 L54 120 Z" />
+          <path class="cardigan" d="M54 92 L72 100 L90 92 L94 120 L50 120 Z" />
+          <path class="cardigan-v" d="M62 92 L72 104 L82 92" />
+          <!-- 눈 -->
+          <g class="eyes">
+            <ellipse class="eye-white" cx="60" cy="54" rx="9" ry="10" />
+            <ellipse class="eye-white" cx="84" cy="54" rx="9" ry="10" />
+            <circle class="pupil" cx="61" cy="55" r="4" />
+            <circle class="pupil" cx="85" cy="55" r="4" />
+            <circle class="highlight" cx="62" cy="53" r="1.5" />
+            <circle class="highlight" cx="86" cy="53" r="1.5" />
+          </g>
+          <!-- 안경 -->
+          <g class="glasses">
+            <circle class="glass-frame" cx="60" cy="54" r="14" />
+            <circle class="glass-frame" cx="84" cy="54" r="14" />
+            <line class="glass-bridge" x1="74" y1="54" x2="70" y2="54" />
+            <line class="glass-arm glass-arm-l" x1="46" y1="52" x2="38" y2="50" />
+            <line class="glass-arm glass-arm-r" x1="98" y1="52" x2="106" y2="50" />
+            <ellipse class="glass-shine" cx="56" cy="50" rx="4" ry="2" />
+            <ellipse class="glass-shine" cx="80" cy="50" rx="4" ry="2" />
+          </g>
+          <!-- 눈썹 -->
+          <path class="brow" d="M50 44 Q60 40 70 44" />
+          <path class="brow" d="M74 44 Q84 40 94 44" />
+          <!-- 볼 -->
+          <ellipse class="blush" cx="52" cy="64" rx="6" ry="3.5" />
+          <ellipse class="blush" cx="92" cy="64" rx="6" ry="3.5" />
+          <!-- 코·입 (친근한 미소) -->
+          <path class="nose" d="M70 60 L72 66 L74 60" />
+          <path class="mouth" d="M62 72 Q72 80 82 72" />
+        </svg>
+        <span class="avatar-ring"></span>
+      </div>
+      <p class="badge">Book &amp; Writer</p>
+    </header>
+
+    <section class="card-body">
+      <h1 class="name">김진영</h1>
+      <p class="slogan">시련과 고난 모두 이겨내자!</p>
+      <blockquote class="intro">
+        <p>독서하고 생각하고 기록합니다.</p>
+      </blockquote>
+    </section>
+
+    <section class="contact">
+      <a class="contact-item" href="mailto:kjy_815@naver.com" id="email-link">
+        <span class="contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M2 7l10 7 10-7"/>
+          </svg>
+        </span>
+        <span class="contact-text">kjy_815@naver.com</span>
+      </a>
+    </section>
+
+    <a class="btn btn-blog" href="https://blog.naver.com/real-bird-blog" target="_blank" rel="noopener noreferrer">
+      <span class="blog-icon" aria-hidden="true">N</span>
+      네이버 블로그 방문하기
+    </a>
+
+    <footer class="card-footer">
+      <button type="button" class="btn" id="copy-btn">연락처 복사</button>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
